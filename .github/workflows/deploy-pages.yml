@@ -1,0 +1,22 @@
+name: Deploy to Cloudflare Pages
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu‑latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action‑setup@v9
+        with:
+          pnpm‑version: 9
+      - run: pnpm install
+      - run: pnpm run build
+      - name: Deploy to Pages
+        uses: cloudflare/pages‑action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: picx4r2
+          directory: dist
